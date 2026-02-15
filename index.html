@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Profile</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    max-width: 380px;
+    width: 95%;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+/* Header */
+.header {
+    text-align: center;
+}
+
+.profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 5px solid #4CAF50;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    margin-bottom: 10px;
+}
+
+.name {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.dept {
+    color: #555;
+}
+
+.college {
+    color: #4CAF50;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 8px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #4CAF50;
+    color: white;
+}
+
+/* Video Section */
+.video-section {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.self-video {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+input[type="password"] {
+    padding: 8px;
+    width: 200px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 8px 15px;
+    background: #4CAF50;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+button:hover {
+    background: #45a049;
+}
+
+.resume-link {
+    display: block;
+    margin-top: 15px;
+    color: #4CAF50;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.resume-link:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="profile-card">
+
+    <!-- Header -->
+    <div class="header">
+        <img src="WhatsApp Image 2026-02-15 at 7.27.18 PM.jpeg" 
+             alt="Profile Photo" 
+             class="profile-pic">
+
+        <div class="name">B SUGANTHAN</div>
+        <div class="dept">B.E Electronics and Communication Engineering</div>
+        <div class="college">KalaignarKarunanidhi Institute Of Technology</div>
+    </div>
+
+    <!-- CGPA Table -->
+    <h3>Semester CGPA</h3>
+    <table>
+        <tr><th>Semester</th><th>CGPA</th></tr>
+        <tr><td>Sem 1</td><td>7.78</td></tr>
+        <tr><td>Sem 2</td><td>7.80</td></tr>
+        <tr><td>Sem 3</td><td>8.15</td></tr>
+        <tr><td>Sem 4</td><td>8.08</td></tr>
+    </table>
+
+    <!-- Video Authentication Section -->
+    <div class="video-section">
+        <h3>Motivational Video</h3>
+
+        <!-- Password Input -->
+        <input type="password" id="videoPassword" placeholder="Enter password">
+        <button onclick="unlockVideo()">Unlock</button>
+        <p id="videoError" style="color:red;"></p>
+
+        <!-- Hidden Video -->
+        <video id="protectedVideo" class="self-video" controls style="display:none;">
+            <source src="WhatsApp Video 2026-02-15 at 8.40.04 PM.mp4" type="video/mp4">
+            Your browser does not support video.
+        </video>
+
+        <!-- Resume Photo -->
+        <a href="WhatsApp Image 2026-02-15 at 8.58.13 PM.jpeg" 
+           target="_blank" 
+           class="resume-link">
+           View My Resume (Photo)
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+function unlockVideo() {
+    var correctPassword = "2725";  // 🔐 Change password here
+    var enteredPassword = document.getElementById("videoPassword").value;
+
+    if (enteredPassword === correctPassword) {
+        document.getElementById("protectedVideo").style.display = "block";
+        document.getElementById("videoError").innerText = "";
+    } else {
+        document.getElementById("videoError").innerText = "Wrong Password!";
+    }
+}
+</script>
+
+</body>
+</html>
